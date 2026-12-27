@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -37,9 +36,15 @@ func (consoleHuman) Request(_ context.Context, req workflow.HumanRequest) (workf
 		fmt.Println("URL:", req.URL)
 	}
 	if len(req.Image) > 0 {
-		name := filepath.Join(os.TempDir(), fmt.Sprintf("liongo-human-%d.png", time.Now().Unix()))
-		if err := os.WriteFile(name, req.Image, 0o600); err == nil {
-			fmt.Println("login screenshot:", name)
+		file, err := os.CreateTemp("", "liongo-human-*.png")
+		if err == nil {
+			_, writeErr := file.Write(req.Image)
+			closeErr := file.Close()
+			if writeErr == nil && closeErr == nil {
+				fmt.Println("login screenshot:", file.Name())
+			} else {
+				_ = os.Remove(file.Name())
+			}
 		}
 	}
 	fmt.Print("按 Enter 表示已完成；输入 n 取消: ")
