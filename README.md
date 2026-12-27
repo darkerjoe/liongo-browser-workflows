@@ -6,6 +6,12 @@ Liongo 生态平台 Workflow 示例仓库。完整文档在团队文档中心：
 C:\doc-workspace\liongo-workflows
 ```
 
+远端：
+
+```text
+git@github.com:darkerjoe/liongo-browser-workflows.git
+```
+
 ## 模块
 
 ```text
