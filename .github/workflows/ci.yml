@@ -31,6 +31,19 @@ jobs:
       - name: Test
         working-directory: wechat-channels
         run: go test ./... -count=1 -timeout 300s
+      - name: Race test
+        working-directory: wechat-channels
+        run: go test -race ./... -count=1 -timeout 300s
+      - name: Coverage
+        working-directory: wechat-channels
+        run: go test . -count=1 -coverprofile=coverage.out -timeout 300s
+      - name: Coverage floor
+        working-directory: wechat-channels
+        run: |
+          total=$(go tool cover -func=coverage.out | awk '/^total:/ {gsub("%","",$3); print $3}')
+          echo "workflow coverage: ${total}% (floor 70%)"
+          if [ -z "$total" ]; then exit 1; fi
+          if awk "BEGIN {exit !($total < 70)}"; then exit 1; fi
       - name: Install security scanners
         run: |
           go install golang.org/x/vuln/cmd/govulncheck@v1.11.0

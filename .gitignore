@@ -1,0 +1,10 @@
+# local Go workspace
+go.work
+go.work.sum
+
+# test and build artifacts
+*.test
+*.out
+coverage.out
+*.log
+.liongo-profiles/
